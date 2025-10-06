@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Genel */
+:root { color-scheme: dark; }
+html { scroll-behavior: auto; }
+html, body, #root { height: 100%; }
+body { margin: 0; color: white; background: transparent; }
+
+/* === ANA HAREKETLİ GRADIENT === */
+.bg-gradient-moving{
+  position: fixed;
+  inset: 0;
+  z-index: -40;               /* en altta */
+  background: linear-gradient(-35deg, #0c0912 0%, #170c2a 30%, #2a0f55 60%, #110022 100%);
+  background-size: 200% 200%;
+  animation: gradientFlow 24s ease-in-out infinite;
+  will-change: background-position;
+}
+
+/* Vinyet (kenarlardan kararma) */
+.bg-vignette::before{
+  content:"";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: -35;
+  background: radial-gradient(100% 60% at 50% 30%, transparent 55%, rgba(0,0,0,.45) 100%);
+}
+
+/* Hafif grain + yıldız titreşimi */
+.bg-noise-stars{
+  position: fixed; inset: 0; z-index: -30; pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.08), transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 60%, rgba(255,255,255,.06), transparent 60%),
+    radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,.06), transparent 60%),
+    radial-gradient(1.5px 1.5px at 85% 25%, rgba(255,255,255,.07), transparent 60%);
+  animation: twinkle 3.8s ease-in-out infinite alternate;
+  opacity: .35;
+  filter: saturate(0.9);
+}
+
+/* === GOOEY BLOBS === */
+.blobs{
+  position: fixed; inset: -10vh -10vw; z-index: -20; pointer-events: none;
+  filter: blur(40px); mix-blend-mode: screen; opacity: .45;
+}
+.blob{
+  position: absolute; width: 42vmin; height: 42vmin; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a855f7 0%, #7c3aed 35%, transparent 70%);
+  animation: blobMove 26s linear infinite;
+  will-change: transform;
+}
+.blob--2{
+  background: radial-gradient(circle at 30% 30%, #22d3ee 0%, #06b6d4 35%, transparent 70%);
+  animation-duration: 32s; animation-delay: -6s;
+}
+.blob--3{
+  background: radial-gradient(circle at 30% 30%, #f472b6 0%, #e11d48 35%, transparent 70%);
+  animation-duration: 38s; animation-delay: -12s;
+}
+
+/* Kartların üstünde çok hafif sis */
+.bg-mist{
+  position: fixed; inset: 0; z-index: -15; pointer-events: none;
+  background: radial-gradient(60% 40% at 60% 20%, rgba(124,58,237,.15), transparent 60%),
+              radial-gradient(50% 35% at 20% 70%, rgba(34,211,238,.12), transparent 60%);
+  filter: blur(30px);
+}
+
+/* Scrollbar’ı sadeleştir (opsiyonel) */
+.no-scrollbar::-webkit-scrollbar { display:none; }
+.no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+/* Animasyonlar */
+@keyframes gradientFlow{
+  0%{   background-position:   0% 50%; }
+  50%{  background-position: 100% 50%; }
+  100%{ background-position:   0% 50%; }
+}
+@keyframes twinkle{
+  0%{ opacity:.25; transform: translateY(0px); }
+  100%{ opacity:.45; transform: translateY(-6px); }
+}
+@keyframes blobMove{
+  0%   { transform: translate(0,0)        scale(1.00); }
+  25%  { transform: translate(18vw,-8vh)  scale(1.15); }
+  50%  { transform: translate(-12vw,6vh)  scale(0.95); }
+  75%  { transform: translate(10vw,10vh)  scale(1.10); }
+  100% { transform: translate(0,0)        scale(1.00); }
+}
+
+/* Seçili link rengi için yardımcı */
+.active { color: #a855f7; }
+
+/* Ana içerik alanı transparan kalsın */
+#root { background: transparent; }
